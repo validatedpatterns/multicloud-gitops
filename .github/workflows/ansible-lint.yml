@@ -15,4 +15,4 @@ jobs:
           persist-credentials: false
 
       - name: Lint Ansible Playbook
-        uses: ansible/ansible-lint@b74fb6f73d234bf92672372cb1c10768e4018d16
+        uses: ansible/ansible-lint@b5609548ec49df35aabb89b6cb71de8f398cd195
