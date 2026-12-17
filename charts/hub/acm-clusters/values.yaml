@@ -3,8 +3,11 @@ clusterContract:
   hub: foundation1
   zone: nonprod
   spokes: []
+<<<<<<< HEAD
 # Same name the clustergroup chart would have created, so an existing group is
 # updated in place. A second OperatorGroup in this namespace makes OLM reject both.
 operatorGroup:
   name: open-cluster-management-operator-group
   namespace: open-cluster-management
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)

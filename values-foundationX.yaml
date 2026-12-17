@@ -16,19 +16,26 @@ clusterGroup:
   name: foundationX
   isHubCluster: true
   namespaces:
+<<<<<<< HEAD
     # charts/hub/acm-clusters owns the OperatorGroup. ACM 2.16 is OwnNamespace,
     # so that group targets only open-cluster-management.
     open-cluster-management:
       operatorGroup: false
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
+=======
+    open-cluster-management: {}
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
   subscriptions:
     acm:
       name: advanced-cluster-management
       namespace: open-cluster-management
       channel: release-2.16
+<<<<<<< HEAD
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
   argoProjects:
     - hub
   applications:
@@ -38,6 +45,7 @@ clusterGroup:
       argoProject: hub
       chart: acm
       chartVersion: 0.2.*
+<<<<<<< HEAD
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
       # The ACM operator defaults MultiClusterHub.spec after apply.
@@ -52,11 +60,14 @@ clusterGroup:
           limit: 20
         syncOptions:
           - RespectIgnoreDifferences=true
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
     cluster-contract:
       name: cluster-contract
       namespace: open-cluster-management
       argoProject: hub
       path: charts/hub/acm-clusters
+<<<<<<< HEAD
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
       ignoreDifferences:
@@ -71,6 +82,8 @@ clusterGroup:
           limit: 20
         syncOptions:
           - RespectIgnoreDifferences=true
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
   managedClusterGroups:
     py-prod:
       name: py-prod-config

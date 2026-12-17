@@ -6,7 +6,11 @@
 {{- $revision := .Values.global.targetRevision | default "main" -}}
 {{- range $key, $app := $apps }}
 {{- $project := $app.argoProject | default $app.project | default "" -}}
+<<<<<<< HEAD
 {{- if and (not $app.disabled) (ne $project "platform-config") }}
+=======
+{{- if ne $project "platform-config" }}
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
 {{- if not (has $app.namespace $allowed) }}
 {{- fail (printf "application %s targets %s, which is outside appsGitops.managedNamespaces" $app.name $app.namespace) }}
 {{- end }}

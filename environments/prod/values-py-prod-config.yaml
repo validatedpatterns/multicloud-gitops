@@ -32,9 +32,12 @@ clusterGroup:
     external-secrets-operator:
       operatorGroup: true
       targetNamespaces: []
+<<<<<<< HEAD
     # The hub CA policy puts Secret hub-ca here when external-secrets-operator exists.
     external-secrets:
       operatorGroup: false
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
     py-platform: {}
     apps-gitops: {}
     py-app: {}

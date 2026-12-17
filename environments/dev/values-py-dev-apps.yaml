@@ -23,5 +23,18 @@ clusterGroup:
     - py-business-apps
   applications:
     py-app:
+<<<<<<< HEAD
       # Overrides disabled: true in values-py-dev-config.yaml for apps-gitops only.
       disabled: false
+=======
+      name: py-app
+      namespace: py-app
+      argoProject: py-business-apps
+      path: charts/spoke/py-apps
+      helm:
+        valueFiles:
+          - values-dev.yaml
+          - /environments/dev/values-py-dev-apps.yaml
+      annotations:
+        argocd.argoproj.io/sync-wave: "0"
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)

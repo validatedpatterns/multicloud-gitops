@@ -22,6 +22,7 @@ clusterGroup:
   name: foundation1
   isHubCluster: true
   namespaces:
+<<<<<<< HEAD
     # charts/hub/acm-clusters owns the OperatorGroup. ACM 2.16 is OwnNamespace,
     # so that group targets only open-cluster-management.
     open-cluster-management:
@@ -31,13 +32,19 @@ clusterGroup:
     banner-ns:
       operatorGroup: true
 
+=======
+    open-cluster-management: {}
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
   subscriptions:
     acm:
       name: advanced-cluster-management
       namespace: open-cluster-management
       channel: release-2.16
+<<<<<<< HEAD
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
   argoProjects:
     - hub
   applications:
@@ -47,6 +54,7 @@ clusterGroup:
       argoProject: hub
       chart: acm
       chartVersion: 0.2.*
+<<<<<<< HEAD
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
       # The ACM operator defaults MultiClusterHub.spec after apply.
@@ -66,11 +74,14 @@ clusterGroup:
       namespace: banner-ns
       argoProject: hub
       path: charts/hub/cluster-banner
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
     cluster-contract:
       name: cluster-contract
       namespace: open-cluster-management
       argoProject: hub
       path: charts/hub/acm-clusters
+<<<<<<< HEAD
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
       ignoreDifferences:
@@ -92,6 +103,11 @@ clusterGroup:
       clusterSelector:
         matchLabels:
           clusterGroup: py-dev-config
+=======
+  managedClusterGroups:
+    py-dev:
+      name: py-dev-config
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
       acmlabels:
         - name: clusterGroup
           value: py-dev-config

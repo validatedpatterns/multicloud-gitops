@@ -32,9 +32,12 @@ clusterGroup:
     external-secrets-operator:
       operatorGroup: true
       targetNamespaces: []
+<<<<<<< HEAD
     # The hub CA policy puts Secret hub-ca here when external-secrets-operator exists.
     external-secrets:
       operatorGroup: false
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
     py-platform: {}
     apps-gitops: {}
     py-app: {}
@@ -73,6 +76,7 @@ clusterGroup:
         - /environments/dev/values-py-dev-apps.yaml
       annotations:
         argocd.argoproj.io/sync-wave: "1"
+<<<<<<< HEAD
     # Python workload built from github.com/claudiol/bank-demo-apps.git.
     # The platform Argo CD skips this entry. values-py-dev-apps.yaml enables it, and
     # py-apps-clustergroup creates the Application in the apps-gitops namespace.
@@ -88,3 +92,5 @@ clusterGroup:
           - /environments/dev/values-py-dev-apps.yaml
       annotations:
         argocd.argoproj.io/sync-wave: "0"
+=======
+>>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
