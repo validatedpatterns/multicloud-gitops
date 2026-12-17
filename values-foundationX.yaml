@@ -16,12 +16,21 @@ clusterGroup:
   name: foundationX
   isHubCluster: true
   namespaces:
-    open-cluster-management: {}
+    # An empty map makes the clustergroup chart pin OperatorGroup.targetNamespaces
+    # to this namespace. ACM is AllNamespaces, so OLM rewrites that object and
+    # selfHeal flips the hub Application between Synced and OutOfSync.
+    # charts/hub/acm-clusters owns the OperatorGroup instead.
+    open-cluster-management:
+      operatorGroup: false
+      annotations:
+        argocd.argoproj.io/compare-options: IgnoreExtraneous
   subscriptions:
     acm:
       name: advanced-cluster-management
       namespace: open-cluster-management
       channel: release-2.16
+      annotations:
+        argocd.argoproj.io/compare-options: IgnoreExtraneous
   argoProjects:
     - hub
   applications:
@@ -31,11 +40,39 @@ clusterGroup:
       argoProject: hub
       chart: acm
       chartVersion: 0.2.*
+      annotations:
+        argocd.argoproj.io/compare-options: IgnoreExtraneous
+      # The ACM operator defaults MultiClusterHub.spec after apply.
+      ignoreDifferences:
+        - group: operator.open-cluster-management.io
+          kind: MultiClusterHub
+          jqPathExpressions:
+            - .spec
+      syncPolicy:
+        automated: {}
+        retry:
+          limit: 20
+        syncOptions:
+          - RespectIgnoreDifferences=true
     cluster-contract:
       name: cluster-contract
       namespace: open-cluster-management
       argoProject: hub
       path: charts/hub/acm-clusters
+      annotations:
+        argocd.argoproj.io/compare-options: IgnoreExtraneous
+      ignoreDifferences:
+        - group: operators.coreos.com
+          kind: OperatorGroup
+          jqPathExpressions:
+            - .metadata.annotations
+            - .spec.upgradeStrategy
+      syncPolicy:
+        automated: {}
+        retry:
+          limit: 20
+        syncOptions:
+          - RespectIgnoreDifferences=true
   managedClusterGroups:
     py-prod:
       name: py-prod-config
