@@ -43,6 +43,17 @@ def test_hubs_do_not_share_spokes():
     assert "java-test-config" not in prod
 
 
+def test_hubs_leave_olm_owned_fields_unmanaged():
+    for name in ("values-foundation1.yaml", "values-foundationX.yaml"):
+        text = (ROOT / name).read_text()
+        assert "operatorGroup: false" in text
+        assert "kind: MultiClusterHub" in text
+        assert "RespectIgnoreDifferences=true" in text
+    group = (ROOT / "charts/hub/acm-clusters/templates/operatorgroup.yaml").read_text()
+    assert "targetNamespaces" not in group
+    assert "open-cluster-management-operator-group" in group
+
+
 def test_image_tags_match_chart_values():
     pairs = {
         "dev": "dev",
@@ -51,8 +62,12 @@ def test_image_tags_match_chart_values():
     }
     for env, tag in pairs.items():
         for workload in ("py", "java"):
-            env_text = (ROOT / f"environments/{env}/values-{workload}-{env}-apps.yaml").read_text()
-            chart_text = (ROOT / f"charts/spoke/{workload}-apps/values-{env}.yaml").read_text()
+            env_text = (
+                ROOT / f"environments/{env}/values-{workload}-{env}-apps.yaml"
+            ).read_text()
+            chart_text = (
+                ROOT / f"charts/spoke/{workload}-apps/values-{env}.yaml"
+            ).read_text()
             assert f"tag: {tag}" in env_text
             assert f"tag: {tag}" in chart_text
 
@@ -93,6 +108,6 @@ def test_repository_has_no_engagement_names_or_secret_values():
         if "northwater" in text.lower():
             for line in text.splitlines():
                 if "northwater" in line.lower():
-                    assert any(marker in line for marker in allowed_name_lines), (
-                        f"unexpected name in {path}: {line.strip()}"
-                    )
+                    assert any(
+                        marker in line for marker in allowed_name_lines
+                    ), f"unexpected name in {path}: {line.strip()}"
