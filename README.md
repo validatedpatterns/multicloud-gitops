@@ -29,7 +29,7 @@ Those paths are symlinks into `environments/<env>/`.
 
 The platform clustergroup is reconciled by the cluster-scoped `openshift-gitops` instance:
 
-1. Sync wave -1 installs cert-manager and the external-secrets operator, then applies the platform chart (network policy, and on the java production spoke a sharded IngressController).
+1. Sync wave -1 installs cert-manager and the external-secrets operator, then applies the platform chart (network policy, and on the Java production spoke a sharded IngressController).
 2. Sync wave 0 installs a namespace-scoped Argo CD named `apps-gitops`.
 3. Sync wave 1 creates Application objects in the `apps-gitops` namespace.
 
@@ -71,7 +71,7 @@ Expect `openshift-gitops` in `openshift-gitops` and `apps-gitops` in `apps-gitop
 | Workload | Namespace | Dev build |
 | --- | --- | --- |
 | py | py-app | in-cluster BuildConfig, tag `dev` |
-| java | java-app | in-cluster BuildConfig, tag `dev` |
+| Java | java-app | in-cluster BuildConfig, tag `dev` |
 
 `source.contextDir` in each application chart selects the directory in bank-demo-apps.
 That directory name is defined by the application repository.
