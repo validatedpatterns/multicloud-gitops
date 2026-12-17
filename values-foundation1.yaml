@@ -22,10 +22,8 @@ clusterGroup:
   name: foundation1
   isHubCluster: true
   namespaces:
-    # An empty map makes the clustergroup chart pin OperatorGroup.targetNamespaces
-    # to this namespace. ACM is AllNamespaces, so OLM rewrites that object and
-    # selfHeal flips argocd-separation-foundation1 between Synced and OutOfSync.
-    # charts/hub/acm-clusters owns the OperatorGroup instead.
+    # charts/hub/acm-clusters owns the OperatorGroup. ACM 2.16 is OwnNamespace,
+    # so that group targets only open-cluster-management.
     open-cluster-management:
       operatorGroup: false
       annotations:

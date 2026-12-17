@@ -1,7 +1,12 @@
 {{- $og := .Values.operatorGroup | default dict }}
+{{- $ns := $og.namespace | default "open-cluster-management" }}
 apiVersion: operators.coreos.com/v1
 kind: OperatorGroup
 metadata:
   name: {{ $og.name | default "open-cluster-management-operator-group" }}
-  namespace: {{ $og.namespace | default "open-cluster-management" }}
-spec: {}
+  namespace: {{ $ns }}
+spec:
+  # ACM 2.16 supports OwnNamespace only. An empty spec watches every namespace
+  # and OLM rejects the CSV with UnsupportedOperatorGroup.
+  targetNamespaces:
+    - {{ $ns }}

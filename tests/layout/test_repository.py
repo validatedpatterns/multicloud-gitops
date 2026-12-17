@@ -50,7 +50,7 @@ def test_hubs_leave_olm_owned_fields_unmanaged():
         assert "kind: MultiClusterHub" in text
         assert "RespectIgnoreDifferences=true" in text
     group = (ROOT / "charts/hub/acm-clusters/templates/operatorgroup.yaml").read_text()
-    assert "targetNamespaces" not in group
+    assert "targetNamespaces:" in group
     assert "open-cluster-management-operator-group" in group
 
 
