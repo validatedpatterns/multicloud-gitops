@@ -1,0 +1,35 @@
+---
+# Business applications for the java prod spoke.
+# Rendered into Applications in the apps-gitops namespace.
+# Promote by copying the image tag forward in a pull request.
+app:
+  replicas: 2
+image:
+  tag: release-1
+  pullPolicy: IfNotPresent
+build:
+  enabled: false
+route:
+  enabled: true
+  public: true
+smokeTest:
+  enabled: false
+clusterGroup:
+  name: java-prod-apps
+  isHubCluster: false
+  namespaces:
+    java-app: {}
+  argoProjects:
+    - java-business-apps
+  applications:
+    java-app:
+      name: java-app
+      namespace: java-app
+      argoProject: java-business-apps
+      path: charts/spoke/java-apps
+      helm:
+        valueFiles:
+          - values-prod.yaml
+          - /environments/prod/values-java-prod-apps.yaml
+      annotations:
+        argocd.argoproj.io/sync-wave: "0"

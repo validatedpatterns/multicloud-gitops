@@ -44,8 +44,7 @@ def test_check_pod_status(openshift_dyn_client):
         "patterns-operator",
         "open-cluster-management",
         "open-cluster-management-hub",
-        "vp-gitops",
-        "vault",
+        "openshift-gitops",
     ]
     err_msg = components.check_pod_status(openshift_dyn_client, projects)
     if err_msg:
@@ -85,7 +84,7 @@ def test_validate_argocd_reachable_hub_site(openshift_dyn_client):
 @pytest.mark.validate_argocd_applications_health_hub_site
 def test_validate_argocd_applications_health_hub_site(openshift_dyn_client):
     logger.info("Get all applications deployed by argocd on hub site")
-    projects = ["vp-gitops", "multicloud-gitops-hub"]
+    projects = ["openshift-gitops"]
     unhealthy_apps = application.get_argocd_application_status(
         openshift_dyn_client, projects
     )

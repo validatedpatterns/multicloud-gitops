@@ -1,19 +1,19 @@
 # This goal of this metadata is mainly used as a source of truth for
 # documentation and qe
 metadata_version: "1.0"
-name: multicloud-gitops
-description: A multi-cloud pattern which uses GitOps, Hashicorp Vault and ACM to manage applications and secrets across clusters
-pattern_version: "1.0"
-display_name: Multicloud Gitops
-repo_url: https://github.com/validatedpatterns/multicloud-gitops
-docs_repo_url: https://github.com/validatedpatterns/docs
-issues_url: https://github.com/validatedpatterns/multicloud-gitops/issues
-docs_url: https://validatedpatterns.io/patterns/multicloud-gitops/
-ci_url: https://validatedpatterns.io/ci/?pattern=mcgitops
-logo: https://validatedpatterns.io/images/logos/multicloud-gitops.png
+name: argocd-separation
+description: Proof of concept that separates platform GitOps from business-application GitOps on each spoke
+pattern_version: "0.1"
+display_name: Argo CD Separation
+repo_url: https://github.com/claudiol/argocd-separation
+docs_repo_url: https://github.com/claudiol/argocd-separation
+issues_url: https://github.com/claudiol/argocd-separation/issues
+docs_url: https://github.com/claudiol/argocd-separation#readme
+ci_url: https://github.com/claudiol/argocd-separation/actions
+logo: ""
 # can be sandbox, tested or maintained
-tier: maintained
-owners: mbaldessari, darkdoc
+tier: sandbox
+owners: claudiol
 requirements:
   hub: # Main cluster
     compute:
@@ -65,14 +65,14 @@ requirements:
 # Loosely defined extra features like hypershift support, non-openshift
 # kubernetes support, spoke support
 extra_features:
-  hypershift_support: true
+  hypershift_support: false
   spoke_support: true
 
 external_requirements:
 # external quay, s3 bucket, agof tokens to access paywalled material, manifests, rag-llm hw (only selected regions)
 variants:
-  - name: hub
+  - name: foundation1
     default: true
-    description: Default multicluster hub/spoke Multicloud Gitops variant
-  - name: standalone
-    description: Single cluster Multicloud Gitops (no ACM) variant
+    description: Non-production hub for dev and test spokes
+  - name: foundationX
+    description: Production hub for prod spokes only

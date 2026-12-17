@@ -1,0 +1,13 @@
+---
+app:
+  replicas: 2
+image:
+  tag: release-1
+  pullPolicy: IfNotPresent
+build:
+  enabled: false
+route:
+  enabled: false
+  public: false
+smokeTest:
+  enabled: false

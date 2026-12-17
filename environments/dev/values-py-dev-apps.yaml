@@ -1,0 +1,35 @@
+---
+# Business applications for the py dev spoke.
+# Rendered into Applications in the apps-gitops namespace.
+# Promote by copying the image tag forward in a pull request.
+app:
+  replicas: 1
+image:
+  tag: dev
+  pullPolicy: Always
+build:
+  enabled: true
+route:
+  enabled: true
+  public: false
+smokeTest:
+  enabled: false
+clusterGroup:
+  name: py-dev-apps
+  isHubCluster: false
+  namespaces:
+    py-app: {}
+  argoProjects:
+    - py-business-apps
+  applications:
+    py-app:
+      name: py-app
+      namespace: py-app
+      argoProject: py-business-apps
+      path: charts/spoke/py-apps
+      helm:
+        valueFiles:
+          - values-dev.yaml
+          - /environments/dev/values-py-dev-apps.yaml
+      annotations:
+        argocd.argoproj.io/sync-wave: "0"

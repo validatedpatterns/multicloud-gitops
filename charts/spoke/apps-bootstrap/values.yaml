@@ -1,0 +1,12 @@
+---
+appsGitops:
+  managedNamespaces:
+    - py-app
+  appProject: py-business-apps
+global:
+  pattern: argocd-separation
+  repoURL: https://github.com/claudiol/argocd-separation.git
+  targetRevision: main
+clusterGroup:
+  name: example-apps
+  applications: {}

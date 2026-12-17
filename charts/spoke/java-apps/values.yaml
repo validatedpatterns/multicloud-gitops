@@ -1,0 +1,27 @@
+---
+app:
+  replicas: 1
+image:
+  registry: ""
+  namespace: java-app
+  name: java-app
+  tag: dev
+  pullPolicy: Always
+build:
+  enabled: false
+  builderImage: docker.io/library/maven:3.9-eclipse-temurin-25
+route:
+  enabled: true
+  public: false
+smokeTest:
+  enabled: false
+  image: registry.access.redhat.com/ubi9/ubi:latest
+service:
+  port: 8080
+proxy:
+  image: docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+source:
+  repoURL: https://github.com/claudiol/bank-demo-apps.git
+  revision: main
+  # Directory name inside the application repository.
+  contextDir: northwater-java

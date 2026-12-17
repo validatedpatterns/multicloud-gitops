@@ -1,0 +1,7 @@
+---
+apiVersion: v2
+name: apps-bootstrap
+description: Business-application Argo CD Applications in the apps-gitops namespace
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

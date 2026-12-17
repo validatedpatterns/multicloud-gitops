@@ -1,4 +1,6 @@
 *~
+__pycache__/
+.pytest_cache/
 *.swp
 *.swo
 values-secret*

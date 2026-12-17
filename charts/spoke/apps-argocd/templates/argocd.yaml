@@ -1,0 +1,27 @@
+---
+apiVersion: argoproj.io/v1beta1
+kind: ArgoCD
+metadata:
+  name: apps-gitops
+  namespace: apps-gitops
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  server:
+    route:
+      enabled: true
+      tls:
+        termination: reencrypt
+{{ if .Values.appsGitops.ha.enabled }}
+  ha:
+    enabled: true
+{{ end }}
+  sso:
+    provider: dex
+    dex:
+      openShiftOAuth: true
+  rbac:
+    defaultPolicy: role:readonly
+    policy: |
+      g, system:cluster-admins, role:admin
+    scopes: "[groups, email]"

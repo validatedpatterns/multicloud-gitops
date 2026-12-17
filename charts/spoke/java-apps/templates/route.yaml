@@ -1,0 +1,21 @@
+---
+{{- if .Values.route.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: java-app
+  labels:
+    app: java-app
+{{ if .Values.route.public }}
+    ingress: public
+{{ end }}
+spec:
+  to:
+    kind: Service
+    name: java-app
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+{{- end }}

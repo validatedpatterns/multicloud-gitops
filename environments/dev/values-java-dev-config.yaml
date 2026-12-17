@@ -1,0 +1,72 @@
+---
+# Platform clustergroup for the java dev spoke.
+# Reconciled by the cluster-scoped openshift-gitops instance.
+platform:
+  workload: java
+  appNamespaces:
+    - java-app
+  route:
+    enabled: true
+  publicIngress: false
+  networkPolicy:
+    enabled: true
+  ingressController:
+    enabled: false
+    name: java-public
+    replicas: 2
+
+appsGitops:
+  managedNamespaces:
+    - java-app
+  appProject: java-business-apps
+  ha:
+    enabled: false
+
+clusterGroup:
+  name: java-dev-config
+  isHubCluster: false
+  namespaces:
+    cert-manager-operator:
+      operatorGroup: true
+      targetNamespaces: []
+    external-secrets-operator:
+      operatorGroup: true
+      targetNamespaces: []
+    java-platform: {}
+    apps-gitops: {}
+    java-app: {}
+  subscriptions:
+    cert-manager:
+      name: openshift-cert-manager-operator
+      namespace: cert-manager-operator
+      channel: stable-v1
+    external-secrets:
+      name: openshift-external-secrets-operator
+      namespace: external-secrets-operator
+      channel: stable-v1
+  argoProjects:
+    - platform-config
+  applications:
+    java-platform-config:
+      name: java-platform-config
+      namespace: java-platform
+      argoProject: platform-config
+      path: charts/spoke/java-platform
+      annotations:
+        argocd.argoproj.io/sync-wave: "-1"
+    apps-argocd-instance:
+      name: apps-argocd-instance
+      namespace: apps-gitops
+      argoProject: platform-config
+      path: charts/spoke/apps-argocd
+      annotations:
+        argocd.argoproj.io/sync-wave: "0"
+    java-apps-clustergroup:
+      name: java-apps-clustergroup
+      namespace: apps-gitops
+      argoProject: platform-config
+      path: charts/spoke/apps-bootstrap
+      extraValueFiles:
+        - /environments/dev/values-java-dev-apps.yaml
+      annotations:
+        argocd.argoproj.io/sync-wave: "1"

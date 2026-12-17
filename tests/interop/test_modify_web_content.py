@@ -29,6 +29,9 @@ PATTERNS_REPO_PATH = os.environ.get(
 
 @pytest.mark.modify_web_content
 def test_modify_web_content(openshift_dyn_client):
+    pytest.skip(
+        "Image promotion is a pull request that changes environments/*/values-*-apps.yaml."
+    )
     logger.info("Find the url for the hello-world route")
     route = None
     try:

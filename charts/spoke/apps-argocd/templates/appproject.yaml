@@ -1,0 +1,58 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: {{ .Values.appsGitops.appProject }}
+  namespace: apps-gitops
+spec:
+  description: Business applications. Cluster-scoped resources are denied.
+  sourceRepos:
+{{- range .Values.appsGitops.sourceRepos }}
+    - {{ . | quote }}
+{{- end }}
+  destinations:
+{{- range .Values.appsGitops.managedNamespaces }}
+    - namespace: {{ . }}
+      server: https://kubernetes.default.svc
+{{- end }}
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Endpoints
+    - group: ""
+      kind: PersistentVolumeClaim
+    - group: ""
+      kind: Pod
+    - group: ""
+      kind: Secret
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ServiceAccount
+    - group: apps
+      kind: Deployment
+    - group: apps
+      kind: ReplicaSet
+    - group: apps
+      kind: StatefulSet
+    - group: batch
+      kind: Job
+    - group: route.openshift.io
+      kind: Route
+    - group: image.openshift.io
+      kind: ImageStream
+    - group: image.openshift.io
+      kind: ImageStreamTag
+    - group: build.openshift.io
+      kind: BuildConfig
+    - group: build.openshift.io
+      kind: Build
+  namespaceResourceBlacklist:
+    - group: operators.coreos.com
+      kind: Subscription
+    - group: rbac.authorization.k8s.io
+      kind: Role
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding

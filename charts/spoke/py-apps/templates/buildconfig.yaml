@@ -1,0 +1,52 @@
+---
+{{- if .Values.build.enabled }}
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: {{ .Values.image.name }}
+spec:
+  lookupPolicy:
+    local: true
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: {{ .Values.image.name }}
+spec:
+  source:
+    type: Git
+    git:
+      uri: {{ .Values.source.repoURL | quote }}
+      ref: {{ .Values.source.revision | quote }}
+    contextDir: {{ .Values.source.contextDir | quote }}
+    dockerfile: |
+      FROM {{ .Values.build.builderImage }}
+      USER 0
+      WORKDIR /opt/app
+      COPY requirements.txt .
+      RUN python3 -m venv /opt/app/venv \
+       && /opt/app/venv/bin/pip install --no-cache-dir -r requirements.txt
+      COPY . .
+      RUN chmod -R a+rX /opt/app
+      USER 1001
+      ENV PATH=/opt/app/venv/bin:{{ "$PATH" }}
+      ENV PORT=8080
+      EXPOSE 8080
+      CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]
+  strategy:
+    type: Docker
+    dockerStrategy:
+      resources:
+        requests:
+          cpu: 100m
+          memory: 512Mi
+        limits:
+          cpu: "1"
+          memory: 1Gi
+  output:
+    to:
+      kind: ImageStreamTag
+      name: {{ .Values.image.name }}:{{ .Values.image.tag }}
+  triggers:
+    - type: ConfigChange
+{{- end }}

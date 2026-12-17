@@ -1,0 +1,35 @@
+---
+# Business applications for the py test spoke.
+# Rendered into Applications in the apps-gitops namespace.
+# Promote by copying the image tag forward in a pull request.
+app:
+  replicas: 1
+image:
+  tag: qa-1
+  pullPolicy: IfNotPresent
+build:
+  enabled: false
+route:
+  enabled: true
+  public: false
+smokeTest:
+  enabled: true
+clusterGroup:
+  name: py-test-apps
+  isHubCluster: false
+  namespaces:
+    py-app: {}
+  argoProjects:
+    - py-business-apps
+  applications:
+    py-app:
+      name: py-app
+      namespace: py-app
+      argoProject: py-business-apps
+      path: charts/spoke/py-apps
+      helm:
+        valueFiles:
+          - values-test.yaml
+          - /environments/test/values-py-test-apps.yaml
+      annotations:
+        argocd.argoproj.io/sync-wave: "0"

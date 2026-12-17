@@ -1,0 +1,12 @@
+---
+appsGitops:
+  managedNamespaces:
+    - py-app
+  appProject: py-business-apps
+  ha:
+    enabled: false
+  sourceRepos:
+    - https://github.com/claudiol/argocd-separation.git
+    - https://github.com/claudiol/bank-demo-apps.git
+global:
+  pattern: argocd-separation

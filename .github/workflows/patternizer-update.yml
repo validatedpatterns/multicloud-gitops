@@ -9,6 +9,7 @@ on:
 
 jobs:
   patternizer-update:
+    if: github.repository_owner == 'validatedpatterns'
     name: Check for patternizer changes
     runs-on: ubuntu-latest
     permissions:

@@ -1,0 +1,32 @@
+# CODEOWNERS for the dual-clustergroup proof of concept.
+# GitHub applies the last matching rule. This repository currently has one
+# maintainer, so every rule names that account. The comments record the
+# approval role each path is meant to require once more teams exist:
+# platform, application leads, qa, release management, and security.
+
+# 1. Default and shared charts. Role: platform.
+* @claudiol
+/values-global.yaml @claudiol
+/charts/ @claudiol
+
+# 2. Hub definitions. Role: platform. Production hub also: release and security.
+/values-foundation1.yaml @claudiol
+/values-foundationX.yaml @claudiol
+
+# 3. Development. Config paths: platform. App paths: application leads and CI.
+/environments/dev/*-config.yaml @claudiol
+/environments/dev/values-py-dev-apps.yaml @claudiol
+/environments/dev/values-java-dev-apps.yaml @claudiol
+
+# 4. Test. Config paths: platform. App paths: qa and application leads.
+/environments/test/*-config.yaml @claudiol
+/environments/test/values-py-test-apps.yaml @claudiol
+/environments/test/values-java-test-apps.yaml @claudiol
+
+# 5. Production. Config paths: platform and security. App paths: release and platform.
+/environments/prod/*-config.yaml @claudiol
+/environments/prod/values-py-prod-apps.yaml @claudiol
+/environments/prod/values-java-prod-apps.yaml @claudiol
+
+# 6. This file. Role: platform and security.
+/.github/CODEOWNERS @claudiol

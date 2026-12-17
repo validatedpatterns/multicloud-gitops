@@ -1,0 +1,7 @@
+---
+apiVersion: v2
+name: py-platform
+description: Platform configuration for the Python workload spoke
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

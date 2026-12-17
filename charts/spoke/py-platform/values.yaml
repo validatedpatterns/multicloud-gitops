@@ -1,0 +1,17 @@
+---
+platform:
+  workload: py
+  appNamespaces:
+    - py-app
+  route:
+    enabled: true
+  publicIngress: false
+  networkPolicy:
+    enabled: true
+  ingressController:
+    enabled: false
+    name: java-public
+    replicas: 2
+global:
+  localClusterDomain: apps.example.test
+  pattern: argocd-separation

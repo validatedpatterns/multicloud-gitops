@@ -1,0 +1,5 @@
+---
+clusterContract:
+  hub: foundation1
+  zone: nonprod
+  spokes: []

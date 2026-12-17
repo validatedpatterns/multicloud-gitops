@@ -1,0 +1,21 @@
+---
+{{- if .Values.route.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: py-app
+  labels:
+    app: py-app
+{{ if .Values.route.public }}
+    ingress: public
+{{ end }}
+spec:
+  to:
+    kind: Service
+    name: py-app
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+{{- end }}

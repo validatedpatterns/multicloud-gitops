@@ -1,0 +1,10 @@
+---
+# Example only. Do not commit a kubeconfig or a pull secret.
+apiVersion: cluster.open-cluster-management.io/v1
+kind: ManagedCluster
+metadata:
+  name: py-dev
+  labels:
+    clusterGroup: py-dev-config
+spec:
+  hubAcceptsClient: true

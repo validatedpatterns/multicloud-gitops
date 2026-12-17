@@ -1,13 +1,25 @@
 ---
 global:
-  pattern: multicloud-gitops
+  pattern: argocd-separation
   singleArgoCD: true
+  secretLoader:
+    disabled: true
   options:
     useCSV: false
     syncPolicy: Automatic
     installPlanApproval: Automatic
+  imageRegistry: ""
 main:
-  variant: hub
+  variant: foundation1
   multiSourceConfig:
     enabled: true
     clusterGroupChartVersion: "0.9.*"
+appsGitops:
+  sourceRepos:
+    - https://github.com/claudiol/argocd-separation
+    - https://github.com/claudiol/argocd-separation.git
+    - https://github.com/claudiol/bank-demo-apps
+    - https://github.com/claudiol/bank-demo-apps.git
+source:
+  repoURL: https://github.com/claudiol/bank-demo-apps.git
+  revision: main

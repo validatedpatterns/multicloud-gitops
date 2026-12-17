@@ -1,0 +1,7 @@
+---
+apiVersion: v2
+name: apps-argocd
+description: Namespace-scoped Argo CD instance for business applications
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

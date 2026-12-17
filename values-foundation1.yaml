@@ -1,0 +1,77 @@
+---
+# foundation1 hub. Spoke value files are loaded by ACM as values-<clusterGroup>.yaml
+# through the symlinks at the repository root.
+clusterContract:
+  hub: foundation1
+  zone: nonprod
+  spokes:
+    - name: py-dev
+      clusterGroup: py-dev-config
+      environment: dev
+    - name: java-dev
+      clusterGroup: java-dev-config
+      environment: dev
+    - name: py-test
+      clusterGroup: py-test-config
+      environment: test
+    - name: java-test
+      clusterGroup: java-test-config
+      environment: test
+
+clusterGroup:
+  name: foundation1
+  isHubCluster: true
+  namespaces:
+    open-cluster-management: {}
+  subscriptions:
+    acm:
+      name: advanced-cluster-management
+      namespace: open-cluster-management
+      channel: release-2.16
+  argoProjects:
+    - hub
+  applications:
+    acm:
+      name: acm
+      namespace: open-cluster-management
+      argoProject: hub
+      chart: acm
+      chartVersion: 0.2.*
+    cluster-contract:
+      name: cluster-contract
+      namespace: open-cluster-management
+      argoProject: hub
+      path: charts/hub/acm-clusters
+  managedClusterGroups:
+    py-dev:
+      name: py-dev-config
+      acmlabels:
+        - name: clusterGroup
+          value: py-dev-config
+      helmOverrides:
+        - name: clusterGroup.isHubCluster
+          value: false
+    java-dev:
+      name: java-dev-config
+      acmlabels:
+        - name: clusterGroup
+          value: java-dev-config
+      helmOverrides:
+        - name: clusterGroup.isHubCluster
+          value: false
+    py-test:
+      name: py-test-config
+      acmlabels:
+        - name: clusterGroup
+          value: py-test-config
+      helmOverrides:
+        - name: clusterGroup.isHubCluster
+          value: false
+    java-test:
+      name: java-test-config
+      acmlabels:
+        - name: clusterGroup
+          value: java-test-config
+      helmOverrides:
+        - name: clusterGroup.isHubCluster
+          value: false

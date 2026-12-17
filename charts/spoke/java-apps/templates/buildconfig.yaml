@@ -1,0 +1,53 @@
+---
+{{- if .Values.build.enabled }}
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: {{ .Values.image.name }}
+spec:
+  lookupPolicy:
+    local: true
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: {{ .Values.image.name }}
+spec:
+  source:
+    type: Git
+    git:
+      uri: {{ .Values.source.repoURL | quote }}
+      ref: {{ .Values.source.revision | quote }}
+    contextDir: {{ .Values.source.contextDir | quote }}
+    dockerfile: |
+      FROM {{ .Values.build.builderImage }}
+      USER 0
+      WORKDIR /src
+      COPY . .
+      RUN mvn -B -DskipTests package \
+       && mkdir -p /opt/app \
+       && find target -maxdepth 1 -type f -name '*.jar' ! -name 'original-*' -exec cp {} /opt/app/app.jar \; \
+       && test -s /opt/app/app.jar \
+       && chmod -R a+rX /opt/app
+      USER 1001
+      WORKDIR /opt/app
+      ENV PORT=8081
+      EXPOSE 8081
+      ENTRYPOINT ["java", "--enable-native-access=ALL-UNNAMED", "-jar", "/opt/app/app.jar"]
+  strategy:
+    type: Docker
+    dockerStrategy:
+      resources:
+        requests:
+          cpu: 200m
+          memory: 1Gi
+        limits:
+          cpu: "2"
+          memory: 3Gi
+  output:
+    to:
+      kind: ImageStreamTag
+      name: {{ .Values.image.name }}:{{ .Values.image.tag }}
+  triggers:
+    - type: ConfigChange
+{{- end }}

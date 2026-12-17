@@ -1,0 +1,52 @@
+---
+{{- $root := . -}}
+{{- $apps := .Values.clusterGroup.applications | default dict -}}
+{{- $allowed := .Values.appsGitops.managedNamespaces -}}
+{{- $repo := .Values.global.repoURL | default "https://github.com/claudiol/argocd-separation.git" -}}
+{{- $revision := .Values.global.targetRevision | default "main" -}}
+{{- range $key, $app := $apps }}
+{{- $project := $app.argoProject | default $app.project | default "" -}}
+{{- if ne $project "platform-config" }}
+{{- if not (has $app.namespace $allowed) }}
+{{- fail (printf "application %s targets %s, which is outside appsGitops.managedNamespaces" $app.name $app.namespace) }}
+{{- end }}
+{{- if or (not $app.path) (hasPrefix "/" $app.path) (contains ".." $app.path) }}
+{{- fail (printf "application %s path must stay inside this repository" $app.name) }}
+{{- end }}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ $app.name }}
+  namespace: apps-gitops
+  labels:
+    app.kubernetes.io/part-of: business-apps
+  {{- with $app.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io/foreground
+spec:
+  project: {{ $root.Values.appsGitops.appProject }}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ $app.namespace }}
+  source:
+    repoURL: {{ $repo | quote }}
+    targetRevision: {{ $revision | quote }}
+    path: {{ $app.path }}
+    helm:
+      ignoreMissingValueFiles: true
+      valueFiles:
+{{- range $app.helm.valueFiles }}
+        - {{ . | quote }}
+{{- end }}
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      limit: 5
+---
+{{- end }}
+{{- end }}

@@ -1,0 +1,18 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cluster-label-contract
+  labels:
+    app.kubernetes.io/part-of: argocd-separation
+data:
+  hub: {{ .Values.clusterContract.hub | quote }}
+  zone: {{ .Values.clusterContract.zone | quote }}
+  spokes: |
+{{- range .Values.clusterContract.spokes }}
+    {{ .name }} clusterGroup={{ .clusterGroup }} environment={{ .environment }}
+{{- end }}
+  guidance: |
+    Import each spoke into this hub and set metadata.labels.clusterGroup
+    to the clusterGroup value above. This chart does not create
+    ClusterDeployment objects and does not store pull secrets or kubeconfigs.

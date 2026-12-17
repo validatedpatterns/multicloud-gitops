@@ -1,0 +1,72 @@
+---
+# Platform clustergroup for the py prod spoke.
+# Reconciled by the cluster-scoped openshift-gitops instance.
+platform:
+  workload: py
+  appNamespaces:
+    - py-app
+  route:
+    enabled: false
+  publicIngress: false
+  networkPolicy:
+    enabled: true
+  ingressController:
+    enabled: false
+    name: java-public
+    replicas: 2
+
+appsGitops:
+  managedNamespaces:
+    - py-app
+  appProject: py-business-apps
+  ha:
+    enabled: true
+
+clusterGroup:
+  name: py-prod-config
+  isHubCluster: false
+  namespaces:
+    cert-manager-operator:
+      operatorGroup: true
+      targetNamespaces: []
+    external-secrets-operator:
+      operatorGroup: true
+      targetNamespaces: []
+    py-platform: {}
+    apps-gitops: {}
+    py-app: {}
+  subscriptions:
+    cert-manager:
+      name: openshift-cert-manager-operator
+      namespace: cert-manager-operator
+      channel: stable-v1
+    external-secrets:
+      name: openshift-external-secrets-operator
+      namespace: external-secrets-operator
+      channel: stable-v1
+  argoProjects:
+    - platform-config
+  applications:
+    py-platform-config:
+      name: py-platform-config
+      namespace: py-platform
+      argoProject: platform-config
+      path: charts/spoke/py-platform
+      annotations:
+        argocd.argoproj.io/sync-wave: "-1"
+    apps-argocd-instance:
+      name: apps-argocd-instance
+      namespace: apps-gitops
+      argoProject: platform-config
+      path: charts/spoke/apps-argocd
+      annotations:
+        argocd.argoproj.io/sync-wave: "0"
+    py-apps-clustergroup:
+      name: py-apps-clustergroup
+      namespace: apps-gitops
+      argoProject: platform-config
+      path: charts/spoke/apps-bootstrap
+      extraValueFiles:
+        - /environments/prod/values-py-prod-apps.yaml
+      annotations:
+        argocd.argoproj.io/sync-wave: "1"

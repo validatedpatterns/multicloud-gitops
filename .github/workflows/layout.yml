@@ -1,0 +1,45 @@
+---
+name: Layout
+
+on: [push, pull_request]
+
+jobs:
+  layout:
+    name: Repository layout
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Check layout
+        run: |
+          python -m pip install pytest
+          python -m pytest tests/layout
+      - name: Install Helm
+        run: |
+          curl -fsSL -o /tmp/helm.tgz https://get.helm.sh/helm-v3.16.4-linux-amd64.tar.gz
+          tar -xzf /tmp/helm.tgz -C /tmp
+          sudo mv /tmp/linux-amd64/helm /usr/local/bin/helm
+      - name: Render charts
+        run: |
+          set -euo pipefail
+          helm lint charts/hub/acm-clusters
+          helm lint charts/spoke/apps-argocd
+          helm lint charts/spoke/apps-bootstrap
+          helm lint charts/spoke/py-platform
+          helm lint charts/spoke/java-platform
+          helm lint charts/spoke/py-apps
+          helm lint charts/spoke/java-apps
+          helm template boot charts/spoke/apps-bootstrap \
+            -f values-global.yaml \
+            -f environments/dev/values-py-dev-config.yaml \
+            -f environments/dev/values-py-dev-apps.yaml >/dev/null
+          helm template py charts/spoke/py-apps -f charts/spoke/py-apps/values-dev.yaml >/dev/null
+          helm template java charts/spoke/java-apps -f charts/spoke/java-apps/values-prod.yaml >/dev/null

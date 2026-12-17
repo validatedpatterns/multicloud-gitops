@@ -1,0 +1,16 @@
+---
+{{- if .Values.platform.ingressController.enabled }}
+apiVersion: operator.openshift.io/v1
+kind: IngressController
+metadata:
+  name: {{ .Values.platform.ingressController.name }}
+  namespace: openshift-ingress-operator
+spec:
+  replicas: {{ .Values.platform.ingressController.replicas }}
+  domain: {{ include "java-platform.publicDomain" . }}
+  routeSelector:
+    matchLabels:
+      ingress: public
+  endpointPublishingStrategy:
+    type: LoadBalancerService
+{{- end }}

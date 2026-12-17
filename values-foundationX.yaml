@@ -1,0 +1,55 @@
+---
+# foundationX hub. Spoke value files are loaded by ACM as values-<clusterGroup>.yaml
+# through the symlinks at the repository root.
+clusterContract:
+  hub: foundationX
+  zone: prod
+  spokes:
+    - name: py-prod
+      clusterGroup: py-prod-config
+      environment: prod
+    - name: java-prod
+      clusterGroup: java-prod-config
+      environment: prod
+
+clusterGroup:
+  name: foundationX
+  isHubCluster: true
+  namespaces:
+    open-cluster-management: {}
+  subscriptions:
+    acm:
+      name: advanced-cluster-management
+      namespace: open-cluster-management
+      channel: release-2.16
+  argoProjects:
+    - hub
+  applications:
+    acm:
+      name: acm
+      namespace: open-cluster-management
+      argoProject: hub
+      chart: acm
+      chartVersion: 0.2.*
+    cluster-contract:
+      name: cluster-contract
+      namespace: open-cluster-management
+      argoProject: hub
+      path: charts/hub/acm-clusters
+  managedClusterGroups:
+    py-prod:
+      name: py-prod-config
+      acmlabels:
+        - name: clusterGroup
+          value: py-prod-config
+      helmOverrides:
+        - name: clusterGroup.isHubCluster
+          value: false
+    java-prod:
+      name: java-prod-config
+      acmlabels:
+        - name: clusterGroup
+          value: java-prod-config
+      helmOverrides:
+        - name: clusterGroup.isHubCluster
+          value: false

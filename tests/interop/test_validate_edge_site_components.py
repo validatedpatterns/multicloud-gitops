@@ -46,7 +46,8 @@ def test_check_pod_status(openshift_dyn_client):
     projects = [
         "open-cluster-management-agent",
         "open-cluster-management-agent-addon",
-        "vp-gitops",
+        "openshift-gitops",
+        "apps-gitops",
     ]
     err_msg = components.check_pod_status(openshift_dyn_client, projects)
     if err_msg:
@@ -59,7 +60,7 @@ def test_check_pod_status(openshift_dyn_client):
 @pytest.mark.validate_argocd_applications_health_edge_site
 def test_validate_argocd_applications_health_edge_site(openshift_dyn_client):
     logger.info("Get all applications deployed by argocd on edge site")
-    projects = ["vp-gitops", "multicloud-gitops-group-one"]
+    projects = ["openshift-gitops", "apps-gitops"]
     unhealthy_apps = application.get_argocd_application_status(
         openshift_dyn_client, projects
     )
